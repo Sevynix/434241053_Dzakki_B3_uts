@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'config/app_theme.dart';
 import 'config/app_routes.dart';
 
@@ -23,7 +24,14 @@ import 'screens/notification/notification_screen.dart';
 import 'screens/profile/profile_screen.dart';
 import 'screens/tracking/ticket_tracking_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  await Supabase.initialize(
+    url: 'https://wphprcqxoesnlxldeyoe.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndwaHByY3F4b2Vzbmx4bGRleW9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1ODI2NTUsImV4cCI6MjA5NjE1ODY1NX0.y96jefMUs4fi_gjhVE2IymdkiGZYL8sit0xUZIWn5Kw',
+  );
+
   runApp(const MyApp());
 }
 

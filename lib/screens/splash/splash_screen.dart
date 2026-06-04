@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../config/app_colors.dart';
 import '../../config/app_routes.dart';
-
+import '../../data/dummy_data.dart';
+import '../../models/ticket_model.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -54,9 +56,40 @@ class _SplashScreenState extends State<SplashScreen>
     if (!mounted) return;
     setState(() => _showSecondPhase = true);
     _fadeController.forward();
-    await Future.delayed(const Duration(milliseconds: 2000));
+    
+    await Future.wait([
+      Future.delayed(const Duration(milliseconds: 2000)),
+      _fetchSupabaseData(),
+    ]);
+
     if (mounted) {
       Navigator.pushReplacementNamed(context, AppRoutes.login);
+    }
+  }
+
+  Future<void> _fetchSupabaseData() async {
+    try {
+      final supabase = Supabase.instance.client;
+      final response = await supabase.from('tickets').select();
+      
+      final List<TicketModel> fetchedTickets = (response as List).map((data) => TicketModel(
+        id: data['id'] ?? '',
+        ticketNumber: data['ticket_number'] ?? '',
+        fullName: data['full_name'] ?? '',
+        location: data['location'] ?? '',
+        problemDetail: data['problem_detail'] ?? '',
+        status: data['status'] ?? 'unsolved',
+        createdAt: DateTime.tryParse(data['created_at'] ?? '') ?? DateTime.now(),
+        imageUrl: data['image_url'],
+        assignedTo: data['assigned_to'],
+      )).toList();
+
+      if (fetchedTickets.isNotEmpty) {
+        DummyData.helpdeskTickets = fetchedTickets.where((t) => t.status != 'finished').toList();
+        DummyData.userTickets = fetchedTickets;
+      }
+    } catch (e) {
+      debugPrint('Error fetching Supabase: $e');
     }
   }
 

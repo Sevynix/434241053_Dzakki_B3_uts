@@ -45,7 +45,7 @@ class DummyData {
   ];
 
   // ── User Tickets ──
-  static final List<TicketModel> userTickets = [
+  static List<TicketModel> userTickets = [
     TicketModel(
       id: 't1',
       ticketNumber: '0023',
@@ -79,7 +79,7 @@ class DummyData {
   ];
 
   // ── Helpdesk Queue Tickets ──
-  static final List<TicketModel> helpdeskTickets = [
+  static List<TicketModel> helpdeskTickets = [
     TicketModel(
       id: 't4',
       ticketNumber: '0023',
@@ -115,7 +115,7 @@ class DummyData {
   ];
 
   // ── History Tickets ──
-  static final List<TicketModel> historyTickets = [
+  static List<TicketModel> historyTickets = [
     TicketModel(
       id: 't7',
       ticketNumber: '0021',

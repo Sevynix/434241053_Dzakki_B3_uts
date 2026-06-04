@@ -1,7 +1,7 @@
 class NotificationModel {
   final String id;
   final String title;
-  final String type; // 'ticket_created', 'ticket_approved', 'update_available', 'new_ticket'
+  final String type; 
   final DateTime createdAt;
   final bool isRead;
 

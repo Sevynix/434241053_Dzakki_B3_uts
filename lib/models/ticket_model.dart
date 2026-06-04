@@ -4,7 +4,7 @@ class TicketModel {
   final String fullName;
   final String location;
   final String problemDetail;
-  final String status; // 'unsolved', 'on_process', 'finished'
+  final String status; 
   final DateTime createdAt;
   final String? imageUrl;
   final String? assignedTo;
